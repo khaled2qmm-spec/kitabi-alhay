@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة عالمة المستقبل في عالم العناصر</title>
+<style>
+:root{--green:#315b45;--sage:#e9f0e7;--gold:#c49a45;--ink:#26352c;--paper:#fffdf8}
+*{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.85}
+header{background:linear-gradient(135deg,#294d3b,#64816a);color:white;padding:30px 18px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(24px,5vw,36px)}header p{margin:4px}
+main{max-width:900px;margin:22px auto;padding:0 14px}
+.card{background:var(--paper);border:1px solid #e1e7dd;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 4px 14px #26352c0d}
+h2{color:var(--green);margin-top:0;border-bottom:2px solid #e5eadf;padding-bottom:8px}
+h3{color:#54735b}
+input[type=text]{width:100%;padding:12px;border:1px solid #cbd6c9;border-radius:10px;font:inherit}
+button{background:var(--green);color:white;border:0;border-radius:10px;padding:11px 18px;font:inherit;cursor:pointer;margin:6px 3px}
+button.secondary{background:#e8eee5;color:var(--green);border:1px solid #cbd8c9}
+.option{display:block;padding:9px 12px;margin:7px 0;background:#f4f6f1;border-radius:9px;cursor:pointer}
+.question{padding:12px 0;border-bottom:1px solid #e7ebe4}
+small,.muted{color:#657469}
+.result{font-weight:bold;margin-top:10px;color:var(--green)}
+table{width:100%;border-collapse:collapse;margin:12px 0}td,th{border:1px solid #dce4d9;padding:9px;text-align:center}th{background:var(--sage)}
+#certificate{display:none;border:3px double var(--gold);padding:18px;text-align:center;background:#fff}
+footer{text-align:center;color:#68766b;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>🌿 رحلة عالمة المستقبل في عالم العناصر</h1>
+<p>العناصر الممثلة والعناصر الانتقالية</p>
+<p>علوم • الصف الثالث المتوسط</p>
+<p>إعداد المعلمة: هناء الحربي</p>
+</header>
+<main>
+<section class="card">
+<h2>مرحبًا بكِ يا عالمة المستقبل!</h2>
+<p>ابدئي رحلتك في الجدول الدوري، واكتشفي كيف تتوزع العناصر إلى عائلات تختلف في مواقعها وخصائصها.</p>
+<label for="student">اسم الطالبة</label>
+<input id="student" type="text" placeholder="اكتبي اسمك هنا">
+<p class="muted">افهمي الدرس، أنجزي أوراق العمل، ثم اختبري نفسك وتدربي على مهارات نافس.</p>
+</section>
+<section class="card">
+<h2>ملخص الدرس: عائلات العناصر</h2>
+<p>ينظم الجدول الدوري العناصر في صفوف أفقية تسمى <b>الدورات</b> وأعمدة رأسية تسمى <b>المجموعات</b>، وعددها 18 مجموعة. تتشابه عناصر المجموعة الواحدة في كثير من خصائصها.</p>
+<h3>أولًا: العناصر الممثلة</h3>
+<p>تقع في المجموعات <b>1 و2 ومن 13 إلى 18</b> من الجدول الدوري، وتضم فلزات ولافلزات وأشباه فلزات.</p>
+<h3>ثانيًا: العناصر الانتقالية</h3>
+<p>تقع في المجموعات <b>3 إلى 12</b>، وتوجد في المنطقة الوسطى من الجدول الدوري. جميعها فلزات، ومن أمثلتها الحديد والنحاس والفضة.</p>
+<p><b>تذكري:</b> الحديد (Fe) والنحاس (Cu) والفضة (Ag) عناصر انتقالية، أما الصوديوم (Na) والكالسيوم (Ca) والكلور (Cl) فمن العناصر الممثلة.</p>
+<table><tr><th>وجه المقارنة</th><th>العناصر الممثلة</th><th>العناصر الانتقالية</th></tr>
+<tr><td>الموقع</td><td>1 و2 و13–18</td><td>3–12</td></tr>
+<tr><td>أمثلة</td><td>Na، Ca، Cl</td><td>Fe، Cu، Ag</td></tr>
+<tr><td>الطبيعة العامة</td><td>فلزات ولافلزات وأشباه فلزات</td><td>جميعها فلزات</td></tr></table>
+</section>
+<section class="card">
+<h2>ورقة العمل الأولى: حددي عائلة العنصر</h2>
+<p>اكتبي نوع كل عنصر: ممثل أو انتقالي.</p>
+<div id="worksheet1"></div>
+<button onclick="checkWorksheet()">تصحيح ورقة العمل</button><div id="workResult" class="result"></div>
+</section>
+<section class="card">
+<h2>ورقة العمل الثانية: أكملي العبارات</h2>
+<div class="question">1. تقع العناصر الانتقالية في المجموعات من <input id="w2a" type="text" placeholder="الرقم إلى الرقم">.</div>
+<div class="question">2. تقع العناصر الممثلة في المجموعتين 1 و2 ومن المجموعة <input id="w2b" type="text" placeholder="من ... إلى ...">.</div>
+<div class="question">3. يعد عنصر الحديد (Fe) عنصرًا <input id="w2c" type="text" placeholder="ممثل أم انتقالي؟">.</div>
+<button onclick="checkW2()">تصحيح العبارات</button><div id="w2result" class="result"></div>
+</section>
+<section class="card">
+<h2>اختبار قصير</h2>
+<p>اختاري إجابة واحدة لكل سؤال.</p>
+<div id="quiz"></div>
+<button onclick="grade('quiz','quizResult')">تصحيح الاختبار</button><div id="quizResult" class="result"></div>
+</section>
+<section class="card">
+<h2>تدريبات نافس | مهارات التفكير العلمي</h2>
+<p>اقرئي الموقف أو السؤال، ثم اختاري الإجابة الأدق.</p>
+<div id="nafs"></div>
+<button onclick="grade('nafs','nafsResult')">تصحيح تدريبات نافس</button><div id="nafsResult" class="result"></div>
+</section>
+<section class="card">
+<h2>سجل إنجاز عالمة المستقبل</h2>
+<p id="summary">أكملي الأنشطة لتظهر نتائجك هنا.</p>
+<button class="secondary" onclick="window.print()">طباعة النتائج</button>
+<div id="certificate"><h2>شهادة إنجاز</h2><p>تُمنح للطالبة</p><h2 id="certName"></h2><p>لإكمالها رحلة عالمة المستقبل في عالم العناصر</p><p>إعداد المعلمة: هناء الحربي</p></div>
+</section>
+</main>
+<footer>كتابي الحي التفاعلي • مادة العلوم • الصف الثالث المتوسط • المعلمة هناء الحربي</footer>
+<script>
+const worksheet=[["الصوديوم Na","ممثل"],["الحديد Fe","انتقالي"],["الكلور Cl","ممثل"],["النحاس Cu","انتقالي"],["الكالسيوم Ca","ممثل"],["الفضة Ag","انتقالي"]];
+const quiz=[
+["أي المجموعات الآتية تضم العناصر الممثلة؟",["المجموعات 1 و2 و13–18","المجموعات 3–12","المجموعة 10 فقط","المجموعات 4–11"],0],
+["في أي منطقة من الجدول الدوري توجد العناصر الانتقالية؟",["أقصى اليمين","وسط الجدول الدوري","أعلى الجدول فقط","أسفل الجدول فقط"],1],
+["أي العناصر الآتية عنصر انتقالي؟",["الصوديوم Na","الكلور Cl","النحاس Cu","الكالسيوم Ca"],2],
+["ينتمي عنصر الكالسيوم Ca إلى:",["العناصر الممثلة","العناصر الانتقالية","الغازات النبيلة فقط","الهالوجينات"],0],
+["ما الخاصية العامة التي تنطبق على العناصر الانتقالية؟",["جميعها فلزات","جميعها غازات","جميعها لافلزات","تقع في المجموعة 18"],0],
+["كم عدد المجموعات التي تقع فيها العناصر الانتقالية (3–12)؟",["10 مجموعات","8 مجموعات","6 مجموعات","12 مجموعة"],0],
+["كيف تسمى الأعمدة الرأسية في الجدول الدوري؟",["الدورات","المجموعات","الأيونات","الذرات"],1]
+];
+const nafs=[
+["عنصر يقع في المجموعة 10. ما التصنيف المتوقع له؟",["عنصر ممثل","عنصر انتقالي","غاز نبيل","هالوجين"],1],
+["أي زوج يتكون من عنصرين انتقاليين؟",["Na وCl","Fe وCu","Na وFe","Cl وCu"],1],
+["عنصر يقع في المجموعة 2. أي استنتاج صحيح؟",["أنه عنصر ممثل","أنه عنصر انتقالي","أنه من المجموعة 18","أنه غاز نبيل"],0],
+["أي العبارات تدعم تصنيف الفضة Ag ضمن العناصر الانتقالية؟",["تقع في وسط الجدول ضمن المجموعات الانتقالية","تقع في المجموعة 17","تقع في المجموعة 1","تقع في المجموعة 18"],0],
+["ما المعلومة الأكثر فائدة لتصنيف عنصر دون حفظ اسمه؟",["لون علبة العنصر","موقعه ورقم مجموعته في الجدول الدوري","اسم مكتشفه فقط","حالة الطقس يوم اكتشافه"],1],
+["أي قائمة تضم عناصر ممثلة فقط؟",["Na، Ca، Cl","Fe، Cu، Ag","Na، Fe، Ag","Cu، Cl، Fe"],0],
+["عنصر في المجموعة 15 صُنّف انتقاليًا. ما التصحيح؟",["التصنيف صحيح","هو عنصر ممثل لأن المجموعة 15 ضمن 13–18","هو انتقالي لأنه فلز دائمًا","لا يمكن تصنيفه من موقعه"],1],
+["ما الاستنتاج الصحيح عند مقارنة المجموعتين 8 و17؟",["كلتاهما انتقالية","المجموعة 8 انتقالية والمجموعة 17 ممثلة","المجموعة 8 ممثلة والمجموعة 17 انتقالية","كلتاهما ممثلة"],1]
+];
+let scores={work:0,w2:0,quiz:0,nafs:0};
+const w=document.getElementById('worksheet1');
+worksheet.forEach((q,i)=>w.innerHTML+=`<div class="question">${q[0]} <select id="w${i}"><option value="">اختاري</option><option>ممثل</option><option>انتقالي</option></select></div>`);
+function render(id,data){let el=document.getElementById(id);data.forEach((q,i)=>{el.innerHTML+=`<div class="question"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<label class="option"><input type="radio" name="${id}${i}" value="${j}"> ${["أ","ب","ج","د"][j]}. ${o}</label>`).join("")}</div>`})}
+render("quiz",quiz);render("nafs",nafs);
+function checkWorksheet(){let n=0;worksheet.forEach((q,i)=>{if(document.getElementById('w'+i).value===q[1])n++});scores.work=n;document.getElementById('workResult').textContent=`نتيجتك: ${n} من 6`;update()}
+function checkW2(){let a=document.getElementById('w2a').value.replace(/\s/g,''),b=document.getElementById('w2b').value.replace(/\s/g,''),c=document.getElementById('w2c').value.trim();let n=(/3.*12|٣.*١٢/.test(a)?1:0)+(/13.*18|١٣.*١٨/.test(b)?1:0)+(/انتقالي/.test(c)?1:0);scores.w2=n;document.getElementById('w2result').textContent=`نتيجتك: ${n} من 3`;update()}
+function grade(id,out){let data=id==="quiz"?quiz:nafs,n=0;data.forEach((q,i)=>{let v=document.querySelector(`input[name="${id}${i}"]:checked`);if(v&&+v.value===q[2])n++});scores[id]=n;document.getElementById(out).textContent=`نتيجتك: ${n} من ${data.length}`;update()}
+function update(){let total=scores.work+scores.w2+scores.quiz+scores.nafs;let max=6+3+quiz.length+nafs.length;let name=document.getElementById('student').value.trim()||"لم يُسجل الاسم";document.getElementById('summary').textContent=`الطالبة: ${name} | ورقة العمل الأولى: ${scores.work}/6 | الثانية: ${scores.w2}/3 | الاختبار: ${scores.quiz}/7 | نافس: ${scores.nafs}/8 | المجموع: ${total}/${max}`;document.getElementById('certName').textContent=name;document.getElementById('certificate').style.display=total>0?'block':'none'}
+</script>
+</body></html>
